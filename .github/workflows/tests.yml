@@ -1,0 +1,51 @@
+name: brew install
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      # Pinned to a commit SHA (v7.0.1).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tap this checkout
+        run: brew tap ShakoBatiashvili/strays "$GITHUB_WORKSPACE"
+
+      # Homebrew 7 refuses to load formulae from untrusted taps, and `brew audit`/`brew test` (unlike
+      # `brew install` of a fully qualified name) do not trust implicitly. Trust only this one formula,
+      # on this throwaway runner, so the checks can load the checkout we are testing.
+      - name: Trust this formula (CI only)
+        run: brew trust --formula ShakoBatiashvili/strays/strays
+
+      - name: Style
+        run: brew style ShakoBatiashvili/strays/strays
+
+      - name: Audit
+        run: brew audit --strict ShakoBatiashvili/strays/strays
+
+      - name: Build from source
+        run: brew install --build-from-source --verbose ShakoBatiashvili/strays/strays
+
+      - name: Formula test
+        run: brew test ShakoBatiashvili/strays/strays
+
+      - name: The installed CLI runs
+        run: strays version
+
+      # Follows the README literally: copy the built app to ~/Applications and make sure the copy is intact.
+      - name: Follow the README (copy the app, verify the copy)
+        run: |
+          mkdir -p "$HOME/Applications"
+          cp -R "$(brew --prefix strays)/Strays.app" "$HOME/Applications/"
+          codesign --verify --strict --verbose=2 "$HOME/Applications/Strays.app"
+          test -x "$HOME/Applications/Strays.app/Contents/MacOS/Strays"
+          strays version && strays ls --all
