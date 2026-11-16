@@ -28,8 +28,8 @@ The formula pins the SHA-256 of the release tarball, which is a plain `git archi
 
 ```sh
 git clone https://github.com/ShakoBatiashvili/strays.git && cd strays
-git archive --format=tar.gz --prefix=strays-0.1.0/ -o strays-0.1.0.tar.gz v0.1.0
-shasum -a 256 strays-0.1.0.tar.gz
+git archive --format=tar.gz --prefix=strays-0.1.1/ -o strays-0.1.1.tar.gz v0.1.1
+shasum -a 256 strays-0.1.1.tar.gz
 ```
 
 ## License
