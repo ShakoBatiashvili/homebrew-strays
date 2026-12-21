@@ -1,8 +1,8 @@
 class Strays < Formula
   desc "See and stop forgotten dev servers, AI sessions and scripts (menu bar and CLI)"
   homepage "https://github.com/ShakoBatiashvili/strays"
-  url "https://github.com/ShakoBatiashvili/strays/releases/download/v0.1.1/strays-0.1.1.tar.gz"
-  sha256 "a38d0f9449333e389e4cb945379bf7991c57f2eb9afd5eeca71b09007581a8f9"
+  url "https://github.com/ShakoBatiashvili/strays/releases/download/v0.2.0/strays-0.2.0.tar.gz"
+  sha256 "714490d3e4d0f19f6f79971dad77845c04e522730ff44c5b3638a04dfa459bfc"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
